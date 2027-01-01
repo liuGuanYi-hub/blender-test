@@ -44,3 +44,26 @@ blender -b Bai_v002.blend --python-exit-code 1 -P verify.py -P cameras.py
 ```
 
 Blender 4.5.17 验证结果：50 根骨骼、161 个网格、原动作与三张参考图均通过。全身检查全部顶点，头像检查 Z 高于 1.49 的顶点，投影最小边距依次为全身 5.9%、正面 11.1%、斜侧 7.2%、侧面 11.1%。肩部和后侧长发下端允许出画。
+
+## v005 · 头颈与五官
+
+[工程](Bai_v005.blend) · [进度与逐项证据](白凝冰建模开发计划.md) · [正侧轮廓](review/05/overlay.png)
+
+| 原样机 | 新头部与旧发束 | 暂时隐藏发束 |
+|---|---|---|
+| ![](review/01/Front.png) | ![](review/09/with_hair.png) | ![](review/08/right.png) |
+
+在物体数据属性的形态键里调节 Face.Continuous 上的 Blink 和 Open（0 至 1），两个 Eye 对象上的 Down 控制下视。睫线和眼球避让跟随 Blink。保留样机 90 帧手臂动作。灰模九帧只在渲染时隔离旧动作，存盘前不清除它。耳廓是独立嵌入件。第 11 步再做正式虹膜。
+
+| 俯仰 / 水平 | -35° | 0° | +35° |
+|---|---|---|---|
+| -15° | ![](review/10/p-15_y-35.png) | ![](review/10/p-15_y+0.png) | ![](review/10/p-15_y+35.png) |
+| 0° | ![](review/10/p+0_y-35.png) | ![](review/10/p+0_y+0.png) | ![](review/10/p+0_y+35.png) |
+| +15° | ![](review/10/p+15_y-35.png) | ![](review/10/p+15_y+0.png) | ![](review/10/p+15_y+35.png) |
+
+复现时将 Bai_v002.blend 和 refine.py 复制到空目录运行第一条命令。第二条可在仓库内直接验证已保存的 v005。叠图 HTML 和截图单独保存在 review/05。
+
+```
+blender -b Bai_v002.blend --python-exit-code 1 -P refine.py
+blender -b Bai_v005.blend --python-exit-code 1 -P check_face.py
+```

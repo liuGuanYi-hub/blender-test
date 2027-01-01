@@ -1,0 +1,11 @@
+<!doctype html><meta charset=utf-8><title>05 · 正侧轮廓核对</title>
+<style>body{margin:0;background:#1d2839;color:white;font:16px system-ui;text-align:center}section{display:flex;justify-content:center;gap:16px}svg{width:min(46vw,53vh);background:white}h2{margin:8px}input{width:40%}</style>
+<h2>正面定稿　/　侧面设定</h2>
+<section>
+<svg viewBox="0 0 480 720"><image href="front.png" width="480" height="720"/><image class="ref" href="../../正面定稿.png" width="1024" height="1536" transform="translate(240 42) scale(.42732) translate(-512 -22)"/></svg>
+<svg viewBox="0 0 480 720"><image href="side.png" width="480" height="720"/><svg x="78" y="0" width="325" height="720" viewBox="509 0 325 720"><image class="ref" href="../../三视图.png" width="1536" height="1024" transform="translate(671 42) scale(.64796) translate(-767 -17)"/></svg></svg>
+</section>
+<label>模型 <input type=range min=0 max=100 value=45> 设定</label>
+<script>
+const s=document.querySelector('input');s.oninput=()=>document.querySelectorAll('.ref').forEach(x=>x.style.opacity=s.value/100);s.oninput()
+</script>
