@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>白凝冰 · 正面比例核对</title>
+<style>
+*{box-sizing:border-box}body{margin:auto;padding:3vw;max-width:1140px;font:16px/1.6 system-ui;color:#192c4a;background:#f3f6fb}
+main{display:grid;grid-template-columns:1fr 1fr;gap:3vw}svg{width:100%;border-radius:12px}h1{font-size:24px}
+table{width:100%;text-align:right;border-collapse:collapse}td,th{padding:7px;border-bottom:1px solid #ced8e8}
+td:first-child,th:first-child{text-align:left}input{accent-color:#2464bd}#mix{width:100%}label{cursor:pointer}
+@media(max-width:720px){main{display:block}body{padding:5vw}}
+</style>
+<h1>白凝冰　/　正面比例核对</h1>
+<main><svg viewBox="0 0 600 900" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="定稿和全身相机的等高叠图">
+<image href="../01/Full.png" width="600" height="900"/>
+<image id="target" href="../../正面定稿.png" width="1024" height="1536" opacity=".5"/>
+<g id="lines"></g></svg>
+<section>
+<label for="mix">样机 ←　定稿透明度 <output id="pct">50%</output>　→ 定稿</label>
+<input type="range" id="mix" value="50" min="0" max="100">
+<label><input type="checkbox" id="show" checked>显示位置线</label>
+<p>单位为身高百分比，从发顶向下量。正差表示样机位置偏低。虚线为定稿，实线为样机。</p>
+<table><thead><tr><th>位置</th><th>定稿</th><th>样机</th><th>差值</th></tr></thead><tbody id="rows"></tbody></table>
+<p>定稿单腿承重，样机双脚对称。胯、膝和踝按轮廓或关节中心估计，遮挡处容许约 1–2 个百分点误差。肩点取上缘，腰封取上沿，鞋底含鞋跟。</p>
+<p>优先核对膝盖和腰封高度。不要仅凭衣摆位置或高跟鞋轮廓拉长腿。肩宽与腰宽另看轮廓。</p>
+<a href="../../白凝冰建模开发计划.md">开发清单</a>
+</section></main>
+<script>
+const el=id=>document.getElementById(id);
+const marks=[['发顶',22,53],['下巴',232,166],['肩点',278,197],['腰封',445,296],['胯',718,427],['膝',995,589],['踝',1330,785],['鞋底',1508,846]];
+const k=(846-53)/(1508-22);
+el('target').setAttribute('transform','translate(300 53) scale('+k+') translate(-512 -22)');
+for(const [name,t,m] of marks){
+ const a=(t-22)*100/1486,b=(m-53)*100/793;
+ el('rows').insertAdjacentHTML('beforeend','<tr><td>'+name+'</td><td>'+a.toFixed(1)+'</td><td>'+b.toFixed(1)+'</td><td>'+(b-a).toFixed(1)+'</td></tr>');
+ el('lines').insertAdjacentHTML('beforeend','<path d="M0 '+(53+a*7.93)+'h600" stroke="#ffdc72" stroke-dasharray="7 4" stroke-width="2"/><path d="M0 '+m+'h600" stroke="#13547e"/><text x="8" y="'+(m-5)+'" font-size="17" fill="#132c49" stroke="white" stroke-width="3" paint-order="stroke">'+name+'</text>');
+}
+el('mix').oninput=e=>{el('target').setAttribute('opacity',e.target.value/100);el('pct').value=e.target.value+'%'};
+el('show').onchange=e=>el('lines').style.display=e.target.checked?'':'none';
+</script></html>

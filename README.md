@@ -26,3 +26,21 @@
 blender -b --factory-startup --python-exit-code 1 -P build.py
 blender -b Bai_v001.blend --python-exit-code 1 -P verify.py
 ```
+
+## 精修基线 v002
+
+打开 [Bai_v002.blend](Bai_v002.blend)，在场景属性的相机字段切换 Full、Front、ThreeQuarter、Profile。第 1 帧为统一对比姿态。头像正交尺度 0.51，全身 1.98，分辨率 600 × 900。场景默认全身。仅增加固定机位，保留 v001 原始网格与动作。
+
+[正面](review/01/Front.png) · [斜侧](review/01/ThreeQuarter.png) · [侧面](review/01/Profile.png) · [全身](review/01/Full.png)
+
+![定稿与样机等高对比](review/02/compare.png)
+
+下载仓库后打开 [交互式对照](review/02/index.html)，拖动滑块查看衣摆、关节和轮廓。位置是人工估计，页面按两图发顶与鞋底换算，差值取未四舍五入的数据计算。
+
+在工程副本中复渲第 01 项（会更新 review/01 的四张图）：
+
+```
+blender -b Bai_v002.blend --python-exit-code 1 -P verify.py -P cameras.py
+```
+
+Blender 4.5.17 验证结果：50 根骨骼、161 个网格、原动作与三张参考图均通过。全身检查全部顶点，头像检查 Z 高于 1.49 的顶点，投影最小边距依次为全身 5.9%、正面 11.1%、斜侧 7.2%、侧面 11.1%。肩部和后侧长发下端允许出画。
